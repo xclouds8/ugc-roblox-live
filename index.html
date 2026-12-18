@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>Pantauan UGC Roblox — Stok Live Gratis</title>
+<meta name="description" content="Pantau stok UGC limited gratis Roblox secara live: item tersedia, stok menipis, misi klaim, dan link main ke map.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#070714;color:#f2f2ff}
+a{color:#7dd3fc}header{position:sticky;top:0;z-index:5;background:rgba(10,10,30,.94);backdrop-filter:blur(8px);padding:14px 16px;border-bottom:1px solid #2a2a55}
+h1{margin:0;font-size:22px}h1 .u{background:linear-gradient(90deg,#22d3ee,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{letter-spacing:2px;font-size:11px;color:#a5b4fc;margin-top:2px}
+main{max-width:1200px;margin:0 auto;padding:16px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}.stat{background:#12122b;border:1px solid #2a2a55;border-radius:14px;padding:10px 14px;min-width:110px}
+.stat b{font-size:20px;display:block}.stat span{font-size:12px;color:#a5b4fc}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+input,select,button{font:inherit;border-radius:12px;border:1px solid #34346a;background:#12122b;color:#fff;padding:10px 12px}
+input[type=search]{flex:1;min-width:160px}button{cursor:pointer}
+.chip.on{background:linear-gradient(90deg,#0891b2,#c026d3);border-color:transparent;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:linear-gradient(180deg,#171738,#101024);border:1px solid #2a2a55;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{position:relative;aspect-ratio:1;background:radial-gradient(circle at 50% 40%,#2b2b5e,#14142e)}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.badge{position:absolute;top:10px;left:10px;font-size:11px;font-weight:800;letter-spacing:.5px;padding:5px 10px;border-radius:999px;background:#22c55e;color:#04150a}
+.badge.low{background:#facc15}.badge.out{background:#ef4444;color:#fff}.badge.soon{background:#38bdf8}
+.body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.name{font-weight:800;line-height:1.25}.game{color:#a5b4fc;font-size:13px}
+.stock{display:flex;justify-content:space-between;font-size:13px;margin-top:auto}
+.bar{height:8px;border-radius:99px;background:#26264d;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#22d3ee)}
+.actions{display:flex;gap:8px}.actions a,.actions button{flex:1;text-align:center;text-decoration:none;font-weight:800;padding:11px 6px;border-radius:12px;border:0;color:#fff}
+.play{background:#22c55e;color:#04150a!important}.detail{background:linear-gradient(90deg,#a855f7,#ec4899)}
+.claimed{outline:2px solid #22c55e}
+h2{margin:26px 0 6px}.hint{color:#a5b4fc;margin:0 0 12px;font-size:14px}
+.games{display:flex;gap:8px;flex-wrap:wrap}.games button{border-radius:999px}
+dialog{border:1px solid #34346a;background:#12122b;color:#fff;border-radius:18px;max-width:min(560px,92vw);padding:20px}
+dialog img{width:180px;height:180px;object-fit:contain;display:block;margin:0 auto}
+footer{color:#8b8fc7;font-size:13px;padding:24px 16px;max-width:1200px;margin:auto}
+#status{color:#a5b4fc;font-size:13px;margin:4px 0 10px}
+</style></head><body>
+<header><h1>Pantauan <span class="u">UGC Roblox</span></h1><div class="sub">STOK LIVE • GRATIS</div></header>
+<main>
+<div class="stats" id="stats"></div>
+<div id="status">Memuat katalog…</div>
+<div class="controls">
+<input type="search" id="q" placeholder="Cari item / game…">
+<button class="chip on" data-f="all">Semua</button><button class="chip" data-f="avail">Tersedia</button>
+<button class="chip" data-f="today">Hari ini</button><button class="chip" data-f="out">Habis</button>
+<select id="sort"><option value="new">Paling baru</option><option value="thin">Stok tertipis</option>
+<option value="many">Stok terbanyak</option><option value="az">A–Z</option></select>
+<label style="align-self:center;font-size:13px">Stok min <input id="minstock" type="number" min="0" value="0" style="width:76px"></label>
+<button id="refresh">↻ Refresh stok</button>
+</div>
+<h2>🔥 UGC Paling Laris</h2><p class="hint">Stoknya paling cepat menipis — klaim duluan sebelum kehabisan.</p>
+<div class="grid" id="hot"></div>
+<h2>Katalog UGC Gratis</h2><p class="hint" id="count"></p>
+<div class="grid" id="grid"></div>
+<h2>Semua Game</h2><p class="hint">Klik nama game untuk menyaring item dari game itu.</p>
+<div class="games" id="games"></div>
+<h2>Panduan Cara Klaim</h2>
+<ol>
+<li><b>Pilih itemnya</b> — cari yang masih TERSEDIA, klik Detail untuk membaca misi UGC-nya.</li>
+<li><b>Baca misinya dulu</b> — kumpulkan koin/poin, selesaikan obby/quest, redeem code, atau grind quest sesuai langkah di Detail.</li>
+<li><b>Kerjakan di map-nya</b> — klik tombol hijau ▶ Main untuk langsung ke map Roblox.</li>
+<li><b>Klaim sebelum habis</b> — tekan tombol klaim di dalam game, lalu tandai “Sudah Claim” di sini. Stok limited tidak kembali setelah habis.</li>
+</ol>
+</main>
+<footer>Katalog &amp; info misi dari <a href="https://nannxyz.pages.dev/">nannxyz.pages.dev</a>; stok &amp; gambar item dari API publik Roblox. Tidak berafiliasi dengan Roblox Corporation.</footer>
+<dialog id="dlg"></dialog>
+<script>
+let items=[],filter='all',gameFilter='';
+const claimed=new Set(JSON.parse(localStorage.getItem('claimed')||'[]'));
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseInt(String(v??'').replace(/[^\d-]/g,''),10);return isNaN(n)?null:n};
+const fmt=n=>n==null?'?':n.toLocaleString('id-ID');
+function assetId(it){if(it.assetId)return String(it.assetId);const m=/catalog\/(\d+)/.exec(it.itemUrl||'');return m?m[1]:null}
+function state(it){const l=num(it.left);if(it.soon===true||it.soon==='True')return['SEGERA RILIS','soon'];
+ if(it.out===true||it.out==='True'||l===0)return['HABIS','out'];
+ const t=num(it.total);if(l!=null&&t&&l/t<=0.2)return['MENIPIS','low'];return['TERSEDIA','']}
+function card(it){
+ const[lbl,cls]=state(it),l=num(it.left),t=num(it.total),pct=(l!=null&&t)?Math.max(0,Math.min(100,Math.round(l/t*100))):null;
+ const key=assetId(it)||it.name;
+ return `<article class="card ${claimed.has(key)?'claimed':''}">
+ <div class="thumb"><span class="badge ${cls}">${lbl}</span>
+ ${it.image?`<img src="${it.image}" alt="${it.name}" loading="lazy" onerror="this.remove()">`:''}</div>
+ <div class="body"><div class="name">${it.name}</div><div class="game">🎮 ${it.game||''}</div>
+ <div class="stock"><span>${it.stockLabel||(fmt(l)+' / '+fmt(t))}</span><span>${pct==null?'':pct+'%'}</span></div>
+ <div class="bar"><i style="width:${pct??0}%"></i></div>
+ <div class="actions">${it.gameUrl?`<a class="play" target="_blank" rel="noopener" href="${it.gameUrl}">▶ Main</a>`:''}
+ <button class="detail" onclick="showDetail('${key.replace(/'/g,"\\'")}')">🔍 Detail</button></div></div></article>`}
+function visible(){
+ const q=$('q').value.toLowerCase(),min=num($('minstock').value)||0;
+ let v=items.filter(it=>{
+  if(q&&!(it.name+' '+it.game).toLowerCase().includes(q))return false;
+  if(gameFilter&&it.game!==gameFilter)return false;
+  const[lbl]=state(it);
+  if(filter==='avail'&&lbl==='HABIS')return false;
+  if(filter==='out'&&lbl!=='HABIS')return false;
+  if(filter==='today'&&!(it.today===true||it.today==='True'))return false;
+  if(min&&(num(it.left)??0)<min)return false;
+  return true});
+ const s=$('sort').value;
+ if(s==='thin')v.sort((a,b)=>(num(a.left)??1e18)-(num(b.left)??1e18));
+ if(s==='many')v.sort((a,b)=>(num(b.left)??-1)-(num(a.left)??-1));
+ if(s==='az')v.sort((a,b)=>a.name.localeCompare(b.name));
+ return v}
+function render(){
+ const avail=items.filter(it=>state(it)[0]!=='HABIS').length;
+ const today=items.filter(it=>it.today===true||it.today==='True').length;
+ $('stats').innerHTML=[[items.length,'item terpantau'],[avail,'tersedia'],[today,'baru hari ini'],[items.length-avail,'habis']]
+  .map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+ const hot=items.filter(it=>{const l=num(it.left),t=num(it.total);return l>0&&t&&l/t<=0.5})
+  .sort((a,b)=>(num(a.left)/num(a.total))-(num(b.left)/num(b.total))).slice(0,8);
+ $('hot').innerHTML=hot.map(card).join('');
+ const v=visible();$('count').textContent=`Menampilkan ${v.length} dari ${items.length} item`;
+ $('grid').innerHTML=v.map(card).join('');
+ const games=[...new Set(items.map(i=>i.game).filter(Boolean))].sort();
+ $('games').innerHTML=games.map(g=>`<button onclick="setGame('${g.replace(/'/g,"\\'")}')">${g}</button>`).join('')}
+function setGame(g){gameFilter=gameFilter===g?'':g;render();window.scrollTo({top:600,behavior:'smooth'})}
+function showDetail(key){
+ const it=items.find(i=>(assetId(i)||i.name)===key);if(!it)return;
+ const steps=Array.isArray(it.steps)?it.steps:[];
+ $('dlg').innerHTML=`${it.image?`<img src="${it.image}" alt="">`:''}<h3>${it.name}</h3>
+ <p>🎮 ${it.game||''} • Stok ${fmt(num(it.left))} / ${fmt(num(it.total))}</p>
+ <p><b>Misi UGC</b></p><ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+ ${it.note?`<p>${it.note}</p>`:''}
+ <div class="actions">${it.gameUrl?`<a class="play" target="_blank" rel="noopener" href="${it.gameUrl}">▶ Main</a>`:''}
+ ${it.itemUrl?`<a class="detail" target="_blank" rel="noopener" href="${it.itemUrl}">Lihat Item</a>`:''}</div>
+ <p><button onclick="toggleClaim('${key.replace(/'/g,"\\'")}')">${claimed.has(key)?'✓ Sudah Claim (klik untuk batal)':'Tandai Sudah Claim'}</button>
+ <button onclick="document.getElementById('dlg').close()">Tutup</button></p>`;
+ $('dlg').showModal()}
+function toggleClaim(key){claimed.has(key)?claimed.delete(key):claimed.add(key);
+ localStorage.setItem('claimed',JSON.stringify([...claimed]));$('dlg').close();render()}
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+ document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');filter=c.dataset.f;render()});
+['q','sort','minstock'].forEach(id=>$(id).addEventListener('input',render));
+async function refreshStock(){
+ const withId=items.filter(it=>assetId(it));let done=0;
+ $('status').textContent=`Mengecek stok live 0/${withId.length}…`;
+ const queue=[...withId];
+ async function worker(){while(queue.length){const it=queue.shift();
+  try{const r=await fetch(`https://economy.roproxy.com/v2/assets/${assetId(it)}/details`);
+   if(r.ok){const d=await r.json();
+    if(d.Remaining!=null)it.left=d.Remaining;
+    if(d.TotalQuantity!=null)it.total=d.TotalQuantity;}}catch(e){}
+  done++;if(done%20===0){$('status').textContent=`Mengecek stok live ${done}/${withId.length}…`;render()}}}
+ await Promise.all([worker(),worker(),worker()]);
+ $('status').textContent='Stok terakhir dicek '+new Date().toLocaleTimeString('id-ID')+' • katalog: nannxyz';
+ render()}
+$('refresh').onclick=refreshStock;
+async function loadLiveCatalog(baked){
+ try{
+  const html=await(await fetch('https://nannxyz.pages.dev/')).text();
+  const start=html.indexOf('ITEMS = [');if(start<0)return;
+  const json=html.slice(start+8);
+  // ITEMS array ends before the next script-level statement; find balanced end
+  let depth=0,inStr=false,esc=false,end=-1;
+  for(let i=0;i<json.length;i++){const c=json[i];
+   if(inStr){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')inStr=false;continue}
+   if(c==='"')inStr=true;else if(c==='['||c==='{')depth++;
+   else if(c===']'||c==='}'){depth--;if(depth===0){end=i+1;break}}}
+  if(end<0)return;
+  const live=JSON.parse(json.slice(0,end));
+  const byAsset={},byName={};
+  baked.forEach(it=>{if(assetId(it))byAsset[assetId(it)]=it;byName[it.name]=it});
+  items=live.map(it=>{
+   const match=byAsset[assetId(it)]||byName[it.name];
+   // gambar: peta terpanggang dulu, lalu img katalog live, jangan pernah kosong bila match punya gambar
+   return{...it,assetId:assetId(it),image:(match&&match.image)||it.img||null}});
+  render();
+ }catch(e){/* snapshot tetap tampil */}}
+(async()=>{
+ const data=await(await fetch('data.json')).json();
+ items=data.items;render();
+ $('status').textContent='Katalog snapshot '+data.snapshot+' • memperbarui katalog live…';
+ await loadLiveCatalog(data.items);
+ refreshStock();setInterval(refreshStock,5*60*1000);
+})();
+</script></body></html>
